@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RakLab
 
-## Getting Started
+Aplikasi web pengelolaan inventaris peralatan Laboratorium Teknik Informatika Universitas Pasundan. RakLab membantu mencatat aset laboratorium, memantau ketersediaan unit siap pinjam, mencari barang berdasarkan nama atau lokasi rak, serta memperbarui dan menghapus data secara langsung.
 
-First, run the development server:
+## Fitur Utama
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Ringkasan Stok Real-Time**: Menampilkan jumlah jenis barang, total unit, dan unit siap dipinjam beserta catatan barang terbaru di halaman utama.
+- **Pencarian & Filter Kategori**: Pencarian kata kunci pada nama barang dan lokasi rak, dilengkapi filter kategori (`Komputer`, `Jaringan`, `Elektronika`, `Perkakas`, `Umum`).
+- **Pengelolaan Data (CRUD)**: Tambah barang baru, ubah detail barang (nama, kategori, jumlah unit, lokasi rak/ruang melalui pilihan dropdown, tanggal pembelian, dan status ketersediaan), serta hapus barang dengan konfirmasi.
+- **Tampilan Responsif**: Tabel data terstruktur untuk layar desktop dan kartu ringkas untuk layar perangkat seluler.
+- **Health Check API**: Menyediakan endpoint `/api/health/live` dan `/api/health/ready` untuk pemantauan kesiapan layanan dan koneksi database.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Model Data (`Item`)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Kolom | Tipe Data | Keterangan |
+|---|---|---|
+| `id` | `Int` | Nomor aset otomatis (tampil sebagai `RL-0001`, dst.) |
+| `name` | `String` | Nama barang atau perangkat |
+| `category` | `String` | Kategori barang (`Komputer`, `Jaringan`, `Elektronika`, `Perkakas`, `Umum`) |
+| `quantity` | `Int` | Jumlah unit tersedia di rak |
+| `location` | `String` | Lokasi rak atau ruangan laboratorium |
+| `isAvailable` | `Boolean` | Status siap dipinjam atau sedang dipakai |
+| `purchasedAt` | `DateTime` | Tanggal pembelian barang |
+| `createdAt` / `updatedAt` | `DateTime` | Waktu pencatatan dan pembaruan otomatis |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Teknologi
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Next.js (App Router)** & **TypeScript**
+- **Prisma ORM** & **PostgreSQL (Supabase)**
+- **Tailwind CSS**, **Radix UI (`shadcn/ui`)**, **Magic UI**, & **Aceternity UI**
+- **Zod** untuk validasi input dan **Vitest** untuk pengujian unit

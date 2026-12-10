@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // Transaction Pooler, port 6543 (?pgbouncer=true)
+  directUrl = env("DIRECT_URL")   // Direct Connection, port 5432 (dipakai prisma db push)
+}
+
+// Satu baris = satu jenis barang di Lab Teknik Informatika.
+model Item {
+  id          Int      @id @default(autoincrement()) // Int: nomor aset otomatis, tampil sebagai RL-0001
+  name        String // String: nama barang
+  category    String   @default("Umum") // String: Komputer, Jaringan, Elektronika, Perkakas, Umum
+  quantity    Int      @default(1) // Int: jumlah unit di rak
+  location    String // String: rak atau ruangan
+  isAvailable Boolean  @default(true) // Boolean: boleh dipinjam atau sedang dipakai/rusak
+  purchasedAt DateTime @db.Date // DateTime: tanggal pembelian
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
+// Akun pengurus / staf inventaris laboratorium yang diizinkan mengakses RakLab.
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("STAFF")
+  createdAt    DateTime @default(now())
+}
